@@ -117,6 +117,15 @@
     "category": "Text Blocks, Tool Intros"
   },
   {
+    "id": "new-canvas-text-block-zoom",
+    "title": "Text Block for introducing Zoom",
+    "description": "Text block for introducing the Zoom tool within courses that use it.",
+    "previewHtml": "<section class=\"text-block tool-intro zoom\">\n  <h2>Instructions: Introduction to Zoom</h2>\n  <p>This course uses a tool called Zoom, which you will engage with in the next course item.</p>\n  <p>This is a text block for introducing Zoom.</p>\n</section>",
+    "snippetHtml": "<section class=\"text-block tool-intro zoom\">\n  <h2>Heading goes here</h2>\n  <p>Text block content</p>\n</section>",
+    "keywords": "new canvas text block zoom introduction",
+    "category": "Text Blocks, Tool Intros"
+  },
+  {
     "id": "new-canvas-callout-info",
     "title": "Information Callout Box",
     "description": "Informational callout box for definitions, reminders, and key takeaways.",
