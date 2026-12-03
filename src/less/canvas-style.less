@@ -437,11 +437,38 @@ a.external:active span {
                 margin: 2rem 0 1rem 0;
             }
             
-            .callout-box, .two-col {                
+            .instructor {
+                h3 {
+                    margin-top: 1rem;
+
+                    &:after {
+                        background-color: @blue-cool;
+                    }
+                }
+            }
+
+            .callout-box {                
                 h3 {
                     margin: 1.5rem 0;
+
+                    &:after {display: none;}
+                }
+
+                h4 {
+                    margin-top: 1rem;
+                }
+            }
+
+            .two-col, 
+            .unset-img-width {                
+                h3 {
+                    margin-top: 0;
                     
                     &:after {display: none;}
+                }
+
+                h4 {
+                    margin-top: 0;
                 }
             }
             
@@ -882,6 +909,18 @@ a.external:active span {
             border-color: @blue-cool;
             background-image: url(../assets/Harmonize-Logo.svg);
         }
+
+        &.zoom {
+            border-color: @blue-cool;
+            background-image: url(../assets/Zoom-Logo.png);
+            background-size: 14rem auto;
+            background-position-y: 4rem;
+            
+            @media @desktop {
+                padding-top: 12rem;
+                background-size: 24rem auto;
+            }
+        }
     }
     
     .graphical-highlight {
@@ -974,7 +1013,7 @@ a.external:active span {
         }
         
         h2 {
-            margin: 1rem 0 0 0;
+            margin: 1.5rem 0 0 0;
             
             &:after {
                 content: '';
@@ -1097,10 +1136,6 @@ a.external:active span {
             
             @media @desktop {
                 width: 50%;
-            }
-            
-            h4 {
-                margin-top: 0;
             }
             
             img {
@@ -1266,6 +1301,7 @@ a.external:active span {
                 }
             }
             
+            // this class may no longer be in use; make sure to check before removing
             &.unset {                
                 & > div {
                     width: unset;
@@ -1293,10 +1329,6 @@ a.external:active span {
             margin-bottom: 1rem;
         }
         
-        h4 {
-            margin-top: 0;
-        }
-        
         img {
             border-radius: ~"calc(40px - 1rem)";
             height: auto;
@@ -1307,6 +1339,16 @@ a.external:active span {
                 margin-bottom: 0;
                 margin-right: 2rem;
                 height: fit-content;
+            }
+        }
+
+        &.circle-img {
+            img {
+                display: block;
+                border-radius: 50%;
+                border: @line-thick solid @um-blue;
+                aspect-ratio: 1 / 1;
+                object-fit: cover;
             }
         }
     }
