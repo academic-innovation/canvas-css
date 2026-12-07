@@ -1398,6 +1398,27 @@ a.external:active span {
                 display: block;
             }
         }
+
+        &.short-left {
+            & > div {
+                &:first-of-type {
+                    color: @blue-cool;
+
+                    p {
+                        .type-display-sans;
+                        font-size: 4rem;
+                        font-weight: 900;
+                        line-height: 1;
+                        margin: 0;
+                    }
+
+                    @media @tablet {
+                        text-align: right;
+                        width: 150px;
+                    }
+                }
+            }
+        }
     }
     
     .unset-img-width {
