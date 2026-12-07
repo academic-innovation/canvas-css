@@ -315,6 +315,51 @@
     "category": "Side by Side Blocks"
   },
   {
+    "id": "new-canvas-unset-img-text-circle",
+    "title": "Two-Column Flexible Nested Image with Unset Width and Text Block (Circle Image)",
+    "description": "Nested image and text blocks displayed side by side. The image is has an unset width, so it can accept (and requires) a width value when using within Canvas' image editor, and is cropped into a circle with a border. The surrounding layout and text are flexible to accommodate different image dimensions.",
+    "previewHtml": "<div class=\"unset-img-width circle-img\">\n  <img src=\"https://images.unsplash.com/photo-1616017640739-44ce2bfd9b4e?q=80&w=387&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D\" alt=\"put alternative text here\" width=\"300\" height=\"300\" loading=\"lazy\">\n  <div>\n    <h3>\n      Persona Name\n    </h3>\n    <p><strong>Executive Vice President, Global Manufacturing</strong></p>\n    <p>Virtual communication doesn’t just diverge from in-person interactions in terms of its mode—it also necessitates a different approach both to how it’s used and received. Communication is not just a necessary evil. It is the work itself.</p>\n  </div>\n</div>",
+    "snippetHtml": "<div class=\"unset-img-width circle-img\">\n  <img src=\"https://images.unsplash.com/photo-1616017640739-44ce2bfd9b4e?q=80&w=387&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D\" alt=\"put alternative text here\" width=\"300\" height=\"300\" loading=\"lazy\">\n  <div>\n    <h3>Heading 3</h3>\n    <p><strong>Bold Persona Title</strong></p>\n    <p>Content</p>\n  </div>\n</div>",
+    "keywords": "new canvas text image flexible unset circle img rounded",
+    "category": "Side by Side Blocks"
+  },
+  {
+    "id": "new-canvas-text-container",
+    "title": "Labeled Text Container",
+    "description": "A text container with a short label/heading in a left column and paired content in a right column, such as for describing an option or scenario.",
+    "previewHtml": "<section class=\"text-block\">\n  <div class=\"text-container\">\n    <div>\n      <h3>\n        Three Lines Max for This Label Heading\n      </h3>\n    </div>\n    <div>\n      <p><strong>Here’s the topic sentence.</strong></p>\n      <p>Imagine that you recommend placing the AI team within PharmaCo’s Technology function. You and the team would be reporting to the CIO.</p>\n      <p>There are reasons this arrangement could make sense. The team would work alongside colleagues responsible for the infrastructure, systems, and technical support needed to deploy AI applications. However, the function’s established approach to delivering technology projects could create tension with the exploratory nature of AI development.</p>\n    </div>\n  </div>\n</section>",
+    "snippetHtml": "<div class=\"text-container\">\n  <div>\n    <h3>\n      Label Heading text\n    </h3>\n  </div>\n  <div>\n    <p>Paragraph text</p>\n    <p>Paragraph text</p>\n  </div>\n</div>",
+    "keywords": "new canvas text container label option callout accent",
+    "category": "Text Containers"
+  },
+  {
+    "id": "new-canvas-text-container-accent-line",
+    "title": "Labeled Text Container",
+    "description": "A text container with a short label/heading in a left column (an accent line beneath it) and paired content in a right column, such as for describing an option or scenario.",
+    "previewHtml": "<section class=\"text-block\">\n  <div class=\"text-container\">\n    <div>\n      <h3>\n        <span>Option 1</span>\n        Without Punctuation\n      </h3>\n    </div>\n    <div>\n      <p><strong>Here’s the topic sentence.</strong></p>\n      <p>Imagine that you recommend placing the AI team within PharmaCo’s Technology function. You and the team would be reporting to the CIO.</p>\n      <p>There are reasons this arrangement could make sense. The team would work alongside colleagues responsible for the infrastructure, systems, and technical support needed to deploy AI applications. However, the function’s established approach to delivering technology projects could create tension with the exploratory nature of AI development.</p>\n    </div>\n  </div>\n</section>",
+    "snippetHtml": "<div class=\"text-container\">\n  <div>\n    <h3>\n      <span>Label</span>\n      Heading text\n    </h3>\n  </div>\n  <div>\n    <p>Paragraph text</p>\n    <p>Paragraph text</p>\n  </div>\n</div>",
+    "keywords": "new canvas text container label option callout accent",
+    "category": "Text Containers"
+  },
+  {
+    "id": "new-canvas-text-container-short-left",
+    "title": "Labeled Text Container (Short Left, Big Number)",
+    "description": "A text container variant with a large number in the left column instead of a labeled heading, paired with content in a right column.",
+    "previewHtml": "<section class=\"text-block\">\n  <div class=\"text-container short-left\">\n    <div>\n      <p>20</p>\n    </div>\n    <div>\n      <p>Imagine that you recommend placing the AI team within PharmaCo’s Technology function. You and the team would be reporting to the CIO.</p>\n      <p>There are reasons this arrangement could make sense. The team would work alongside colleagues responsible for the infrastructure, systems, and technical support needed to deploy AI applications. However, the function’s established approach to delivering technology projects could create tension with the exploratory nature of AI development.</p>\n    </div>\n  </div>\n</section>",
+    "snippetHtml": "<div class=\"text-container short-left\">\n  <div>\n    <p>Number</p>\n  </div>\n  <div>\n    <p>Paragraph text</p>\n    <p>Paragraph text</p>\n  </div>\n</div>",
+    "keywords": "new canvas text container short left number side by side",
+    "category": "Text Containers"
+  },
+  {
+    "id": "new-canvas-text-container-one-col",
+    "title": "Labeled Text Container (One Column)",
+    "description": "A single-column variant of the text container, with a heading stacked above the content instead of in a separate labeled column.",
+    "previewHtml": "<section class=\"text-block\">\n  <div class=\"text-container one-col\">\n    <h3>Heading 3</h3>\n    <p>Imagine that you recommend placing the AI team within PharmaCo’s Technology function. You and the team would be reporting to the CIO.</p>\n    <p>There are reasons this arrangement could make sense. The team would work alongside colleagues responsible for the infrastructure, systems, and technical support needed to deploy AI applications. However, the function’s established approach to delivering technology projects could create tension with the exploratory nature of AI development.</p>\n  </div>\n</section>",
+    "snippetHtml": "<div class=\"text-container one-col\">\n  <h3>Heading 3</h3>\n  <p>Paragraph text</p>\n  <p>Paragraph text</p>\n</div>",
+    "keywords": "new canvas text container one column side by side",
+    "category": "Text Containers"
+  },
+  {
     "id": "new-canvas-img-caption",
     "title": "Image with Sharp Corners",
     "description": "Image block with caption text underneath.",
