@@ -4,10 +4,12 @@
   "private": true,
   "scripts": {
     "dev": "vite",
-    "build:css": "mkdir -p build/dist && lessc --clean-css src/less/canvas-style.less build/dist/css/canvas-style.css && cp -r src/assets build/dist/assets",
-    "build:css:staging": "mkdir -p build && lessc --clean-css src/less/canvas-style.less build/css/canvas-style.css && cp -r src/assets build/assets",
-    "build:cookbook": "vite build",
-    "build": "npm run build:css && npm run build:cookbook"
+    "build": "npm run validate && node scripts/build.mjs",
+    "validate": "node scripts/validate-registry.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "build:staging": "npm run validate && node scripts/build.mjs --staging",
+    "build:local": "PUBLIC_BASE_URL=http://127.0.0.1:4173 npm run build",
+    "preview": "node scripts/preview.mjs"
   },
   "devDependencies": {
     "glob": "^13.0.6",

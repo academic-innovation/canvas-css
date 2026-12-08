@@ -2,6 +2,9 @@ name: Deploy
 on:
   push:
     branches: [develop, main]
+concurrency:
+  group: canvas-css-pages
+  cancel-in-progress: false
 jobs:
   deploy:
     runs-on: ubuntu-latest
@@ -9,28 +12,25 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v4
-
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
-
       - run: npm ci
-
-      - name: Set staging CSS URL
+      - run: npm test
+      - name: Build staging
         if: github.ref == 'refs/heads/develop'
-        run: |
-          echo "VITE_LMS_CSS_URL=https://academic-innovation.github.io/canvas-css/staging/canvas-style.css" \
-            > .env.production
-
-      - name: Build CSS (staging paths)
-        if: github.ref == 'refs/heads/develop'
-        run: npm run build:css:staging && npm run build:cookbook
-
-      - name: Build CSS (production paths)
+        run: npm run build:staging
+      - name: Build production
         if: github.ref == 'refs/heads/main'
         run: npm run build
-
+      - run: node scripts/verify-release.mjs
+      - name: Save compatibility release for review
+        uses: actions/upload-artifact@v4
+        with:
+          name: compatibility-${{ github.ref_name }}
+          path: compatibility/
+          retention-days: 90
       - name: Deploy to staging
         if: github.ref == 'refs/heads/develop'
         uses: peaceiris/actions-gh-pages@v4
@@ -39,7 +39,6 @@ jobs:
           publish_dir: ./build
           destination_dir: staging
           keep_files: true
-
       - name: Deploy to production
         if: github.ref == 'refs/heads/main'
         uses: peaceiris/actions-gh-pages@v4

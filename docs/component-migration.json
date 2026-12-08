@@ -1,0 +1,192 @@
+{
+  "source": "LXD-toolbox local revision 19f0511",
+  "components": [
+    {
+      "id": "new-canvas-text-block",
+      "sidebarName": "Text Block",
+      "cookbookDefaultChanged": true
+    },
+    {
+      "id": "new-canvas-text-block-assignment",
+      "sidebarName": "Text Block (Assignment)",
+      "cookbookDefaultChanged": true
+    },
+    {
+      "id": "new-canvas-graphical-highlight",
+      "sidebarName": "Graphical Highlight",
+      "cookbookDefaultChanged": true
+    },
+    {
+      "id": "new-canvas-text-block-gamut-gallery",
+      "sidebarName": "Gamut Intro (Gallery)",
+      "cookbookDefaultChanged": true
+    },
+    {
+      "id": "new-canvas-text-block-gamut-workbook",
+      "sidebarName": "Gamut Intro (Workbook)",
+      "cookbookDefaultChanged": true
+    },
+    {
+      "id": "new-canvas-callout-info",
+      "sidebarName": "Callout Box",
+      "cookbookDefaultChanged": true
+    },
+    {
+      "id": "new-canvas-callout-action",
+      "sidebarName": "Callout Box (Action)",
+      "cookbookDefaultChanged": true
+    },
+    {
+      "id": "new-canvas-callout-highlight",
+      "sidebarName": "Callout Box (Highlight)",
+      "cookbookDefaultChanged": true
+    },
+    {
+      "id": "new-canvas-pull-quote",
+      "sidebarName": "Pull Quote",
+      "cookbookDefaultChanged": true
+    },
+    {
+      "id": "side-by-side-callout-d",
+      "sidebarName": "Side-by-Side Callout",
+      "cookbookDefaultChanged": true
+    },
+    {
+      "id": "new-canvas-video-block",
+      "sidebarName": "Video Block",
+      "cookbookDefaultChanged": true
+    },
+    {
+      "id": "new-canvas-video-block-highlight",
+      "sidebarName": "Video Block (Guest Lecture)",
+      "cookbookDefaultChanged": true
+    },
+    {
+      "id": "new-canvas-video-block-blue",
+      "sidebarName": "Video Block (Blue)",
+      "cookbookDefaultChanged": true
+    },
+    {
+      "id": "new-canvas-course-display-header",
+      "sidebarName": "Course Display Header",
+      "cookbookDefaultChanged": true
+    },
+    {
+      "id": "isaaclabs-course-display-header-series",
+      "sidebarName": "Course Display Header (Series)",
+      "cookbookDefaultChanged": false
+    },
+    {
+      "id": "new-canvas-course-series-display-header",
+      "sidebarName": "Course Header (Series)",
+      "cookbookDefaultChanged": true
+    },
+    {
+      "id": "new-canvas-accordion",
+      "sidebarName": "Accordion",
+      "cookbookDefaultChanged": true
+    },
+    {
+      "id": "new-canvas-text-text",
+      "sidebarName": "Two-Col (Text / Text)",
+      "cookbookDefaultChanged": true
+    },
+    {
+      "id": "new-canvas-text-text-light-blue",
+      "sidebarName": "Two-Col (Text / Text Light Blue)",
+      "cookbookDefaultChanged": true
+    },
+    {
+      "id": "new-canvas-text-img",
+      "sidebarName": "Two-Col (Text / Image)",
+      "cookbookDefaultChanged": true
+    },
+    {
+      "id": "new-canvas-text-img-dark",
+      "sidebarName": "Two-Col (Text / Image Dark)",
+      "cookbookDefaultChanged": true
+    },
+    {
+      "id": "new-canvas-text-img-highlight",
+      "sidebarName": "Two-Col (Text / Image Highlight)",
+      "cookbookDefaultChanged": true
+    },
+    {
+      "id": "new-canvas-img-text",
+      "sidebarName": "Two-Col (Image / Text)",
+      "cookbookDefaultChanged": true
+    },
+    {
+      "id": "new-canvas-img-text-dark",
+      "sidebarName": "Two-Col (Image / Text Dark)",
+      "cookbookDefaultChanged": true
+    },
+    {
+      "id": "new-canvas-img-text-corner-accent",
+      "sidebarName": "Two-Col (Image / Text Corner Accent)",
+      "cookbookDefaultChanged": true
+    },
+    {
+      "id": "new-canvas-img-text-corner-accent-dark",
+      "sidebarName": "Two-Col (Image / Text Corner Accent Dark)",
+      "cookbookDefaultChanged": true
+    },
+    {
+      "id": "new-canvas-instructor",
+      "sidebarName": "Instructor Panel (Blue)",
+      "cookbookDefaultChanged": true
+    },
+    {
+      "id": "new-canvas-instructor-maize",
+      "sidebarName": "Instructor Panel (Maize)",
+      "cookbookDefaultChanged": true
+    },
+    {
+      "id": "new-canvas-img-caption",
+      "sidebarName": "Image (Sharp Corners)",
+      "cookbookDefaultChanged": true
+    },
+    {
+      "id": "new-canvas-img-caption-rounded-corners",
+      "sidebarName": "Image (Rounded Corners)",
+      "cookbookDefaultChanged": true
+    },
+    {
+      "id": "new-canvas-table",
+      "sidebarName": "Table",
+      "cookbookDefaultChanged": true
+    },
+    {
+      "id": "new-canvas-table-alternate-rows",
+      "sidebarName": "Table (Alternate Rows)",
+      "cookbookDefaultChanged": true
+    },
+    {
+      "id": "new-canvas-table-alternate-columns",
+      "sidebarName": "Table (Alternate Columns)",
+      "cookbookDefaultChanged": true
+    },
+    {
+      "id": "new-canvas-mo-logo-footer",
+      "sidebarName": "MO Logo Footer",
+      "cookbookDefaultChanged": true
+    },
+    {
+      "id": "new-canvas-button-footer",
+      "sidebarName": "Button Footer + MO Logo",
+      "cookbookDefaultChanged": true
+    },
+    {
+      "id": "new-canvas-text-block-codio",
+      "sidebarName": "Codio Intro",
+      "cookbookDefaultChanged": false,
+      "addedAfterMigration": true
+    },
+    {
+      "id": "new-canvas-text-block-harmonize",
+      "sidebarName": "Harmonize Intro",
+      "cookbookDefaultChanged": false,
+      "addedAfterMigration": true
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+name: Prepare IsaacLabs distribution PR
+on:
+  workflow_dispatch:
+    inputs:
+      source_run:
+        description: Successful Deploy run ID in canvas-css
+        required: true
+      channel:
+        description: Release channel
+        type: choice
+        options: [staging, production]
+        required: true
+permissions:
+  actions: read
+  contents: read
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check source deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_RUN: ${{ inputs.source_run }}
+          CHANNEL: ${{ inputs.channel }}
+        run: |
+          [[ "$SOURCE_RUN" =~ ^[0-9]+$ ]]
+          gh run view "$SOURCE_RUN" --json conclusion,event,headBranch,headSha,workflowName > /tmp/source-run.json
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const run = JSON.parse(fs.readFileSync('/tmp/source-run.json'));
+          const branch = process.env.CHANNEL === 'production' ? 'main' : 'develop';
+          assert.equal(run.conclusion, 'success');
+          assert.equal(run.event, 'push');
+          assert.equal(run.workflowName, 'Deploy');
+          assert.equal(run.headBranch, branch);
+          fs.appendFileSync(process.env.GITHUB_ENV, `DISTRIBUTION_BRANCH=${branch}\nSOURCE_REVISION=${run.headSha}\n`);
+          JS
+      - uses: actions/download-artifact@v4
+        with:
+          name: compatibility-${{ env.DISTRIBUTION_BRANCH }}
+          path: compatibility
+          run-id: ${{ inputs.source_run }}
+          github-token: ${{ github.token }}
+      - name: Verify artifact and published resources
+        env:
+          CHANNEL: ${{ inputs.channel }}
+        run: |
+          node scripts/verify-release.mjs compatibility "$CHANNEL"
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const manifest = JSON.parse(fs.readFileSync('compatibility/manifest.json'));
+          assert.equal(manifest.sourceRevision, process.env.SOURCE_REVISION);
+          JS
+          node scripts/check-hosted-release.mjs
+      - name: Check out compatibility destination
+        uses: actions/checkout@v4
+        with:
+          repository: i-taylor/LXD-toolbox
+          ref: ${{ env.DISTRIBUTION_BRANCH }}
+          path: lxd-distribution
+          token: ${{ secrets.LXD_DISTRIBUTION_TOKEN }}
+      - name: Open distribution pull request
+        env:
+          GH_TOKEN: ${{ secrets.LXD_DISTRIBUTION_TOKEN }}
+          CHANNEL: ${{ inputs.channel }}
+        run: |
+          cp compatibility/* lxd-distribution/
+          cd lxd-distribution
+          branch="distribution/${CHANNEL}-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          git switch -c "$branch"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add sidebar.js pages.json index.html preview.html pages-editor.html manifest.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Publish generated IsaacLabs ${CHANNEL} release"
+          git push origin "$branch"
+          cat > /tmp/distribution-body.md <<'BODY'
+          Updates the existing bookmarklet endpoints with the generated canvas-css release. Component data, templates, preview styles, and the sidebar share the source revision recorded in manifest.json.
+
+          Artifact hashes and hosted release resources were verified before this PR was created. Review and merge through the destination branch's normal process. Existing bookmarklets require no reinstallation.
+          BODY
+          gh pr create --repo i-taylor/LXD-toolbox --base "$DISTRIBUTION_BRANCH" --head "$branch" --title "Publish IsaacLabs ${CHANNEL} release" --body-file /tmp/distribution-body.md

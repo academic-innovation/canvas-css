@@ -51,7 +51,8 @@
 
   <script type="module">
     import { cssUrl, cssInline } from './_assets/lms-css.js'
-    import elements from './elements.json'
+    import { cookbookElements } from '../shared/registry/index.mjs'
+    const elements = cookbookElements('legacy')
 
     const elementsGrid = document.getElementById('elements-grid')
     const previewMap = new Map()

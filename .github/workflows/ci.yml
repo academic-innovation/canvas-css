@@ -1,7 +1,10 @@
 name: CI
 on:
   pull_request:
-    branches: [develop, main]
+    branches: [develop, main, rethinking-IsaacLabs]
+  workflow_dispatch:
+permissions:
+  contents: read
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -12,4 +15,20 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - run: npm test
       - run: npm run build
+      - run: node scripts/verify-release.mjs compatibility production
+      - uses: actions/upload-artifact@v4
+        with:
+          name: review-production
+          path: |
+            build/
+            compatibility/
+      - run: npm run build:staging
+      - run: node scripts/verify-release.mjs compatibility staging
+      - uses: actions/upload-artifact@v4
+        with:
+          name: review-staging
+          path: |
+            build/
+            compatibility/

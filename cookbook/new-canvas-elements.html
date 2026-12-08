@@ -52,7 +52,8 @@
 
   <script type="module">
     import { cssUrl, cssInline } from './_assets/lms-css.js'
-    import elements from './new-canvas-elements.json'
+    import { cookbookElements } from '../shared/registry/index.mjs'
+    const elements = cookbookElements('new-canvas')
 
     const elementsGrid = document.getElementById('elements-grid')
     const previewMap = new Map()

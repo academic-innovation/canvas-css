@@ -13,7 +13,8 @@ export default defineConfig({
     }
   },
   server: {
-    open: true
+    open: true,
+    fs: { allow: [resolve(__dirname)] }
   },
   build: {
     outDir: '../build/cookbook',

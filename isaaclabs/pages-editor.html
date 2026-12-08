@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LXD Page Template Editor</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #f3f2ef;
+      color: #1c1c1e;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* ── Top bar ── */
+    .topbar {
+      background: #00274C;
+      color: white;
+      padding: 0 24px;
+      height: 52px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+    .topbar h1 { font-size: .95rem; font-weight: 700; margin: 0; }
+    .topbar .badge {
+      background: #FFCB05;
+      color: #1c1c1e;
+      font-size: .65rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 20px;
+    }
+    .topbar .spacer { flex: 1; }
+    .topbar a { color: rgba(255,255,255,.6); font-size: .78rem; text-decoration: none; }
+    .topbar a:hover { color: white; }
+
+    /* ── Main layout ── */
+    .app {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 400px 1fr;
+      min-height: 0;
+    }
+
+    /* ── Left panel: form + HTML input ── */
+    .left {
+      display: flex;
+      flex-direction: column;
+      border-right: 1px solid #e4e2dc;
+      background: white;
+      overflow: hidden;
+    }
+
+    .form-area {
+      padding: 16px;
+      border-bottom: 1px solid #e4e2dc;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field label {
+      font-size: .68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .5px;
+      color: #aaa;
+    }
+    .field input[type=text] {
+      padding: 7px 10px;
+      border: 1px solid #e4e2dc;
+      border-radius: 7px;
+      font-size: .85rem;
+      background: #fafaf9;
+      color: #1c1c1e;
+      outline: none;
+      font-family: inherit;
+      transition: border-color .15s;
+    }
+    .field input[type=text]:focus { border-color: #00274C; background: white; }
+
+    .color-row { flex-direction: row; align-items: center; gap: 10px; }
+    .color-row label { margin: 0; }
+    input[type=color] {
+      width: 36px; height: 30px; border: 1px solid #e4e2dc;
+      border-radius: 6px; padding: 2px; cursor: pointer; background: white;
+    }
+    .color-hex { font-size: .78rem; color: #888; font-family: 'SF Mono', monospace; }
+
+    /* ── HTML textarea ── */
+    .html-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      padding: 0 16px 16px;
+    }
+    .html-label {
+      font-size: .68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .5px;
+      color: #aaa;
+      padding: 12px 0 6px;
+      flex-shrink: 0;
+    }
+    #html-input {
+      flex: 1;
+      width: 100%;
+      min-height: 0;
+      padding: 10px 12px;
+      border: 1px solid #e4e2dc;
+      border-radius: 8px;
+      font-family: 'SF Mono', 'Fira Code', 'Menlo', monospace;
+      font-size: .72rem;
+      line-height: 1.6;
+      background: #fafaf9;
+      color: #1c1c1e;
+      resize: none;
+      outline: none;
+      transition: border-color .15s;
+      white-space: pre;
+      overflow: auto;
+    }
+    #html-input:focus { border-color: #00274C; background: white; }
+    #html-input::placeholder { color: #ccc; }
+
+    /* ── Right panel: preview + JSON ── */
+    .right {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      background: #f3f2ef;
+    }
+
+    .preview-area {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      padding: 16px 16px 8px;
+      gap: 8px;
+    }
+    .preview-label {
+      font-size: .68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .5px;
+      color: #aaa;
+      flex-shrink: 0;
+    }
+    #preview-frame {
+      flex: 1;
+      border: 1px solid #e4e2dc;
+      border-radius: 10px;
+      background: white;
+      min-height: 0;
+    }
+
+    /* ── JSON output ── */
+    .json-area {
+      background: #1c1c1e;
+      border-top: 1px solid #333;
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      max-height: 240px;
+    }
+    .json-head {
+      padding: 10px 16px 6px;
+      font-size: .68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .5px;
+      color: #555;
+      flex-shrink: 0;
+    }
+    #json-out {
+      flex: 1;
+      padding: 0 16px 8px;
+      background: transparent;
+      color: #a5f3fc;
+      font-family: 'SF Mono', 'Fira Code', 'Menlo', monospace;
+      font-size: .7rem;
+      line-height: 1.6;
+      border: none;
+      outline: none;
+      resize: none;
+      white-space: pre;
+      overflow: auto;
+      min-height: 60px;
+    }
+    .json-actions {
+      display: flex;
+      gap: 8px;
+      padding: 8px 16px 12px;
+      flex-shrink: 0;
+    }
+    .btn {
+      padding: 7px 14px;
+      border: none;
+      border-radius: 7px;
+      font-size: .78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background .15s, opacity .15s;
+      font-family: inherit;
+    }
+    .btn-primary { background: #FFCB05; color: #1c1c1e; }
+    .btn-primary:hover { background: #f0c000; }
+    .btn-secondary { background: #333; color: #e5e7eb; }
+    .btn-secondary:hover { background: #444; }
+    .btn-ghost { background: #222; color: #666; }
+    .btn-ghost:hover { background: #2a2a2a; color: #aaa; }
+
+    /* ── Instructions strip ── */
+    .instructions {
+      background: #1c1c1e;
+      border-top: 1px solid #2a2a2a;
+      padding: 8px 16px 12px;
+      display: flex;
+      gap: 20px;
+      flex-shrink: 0;
+    }
+    .step {
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+      font-size: .7rem;
+      color: #666;
+      line-height: 1.4;
+      flex: 1;
+    }
+    .step-num {
+      width: 16px; height: 16px;
+      background: #2a2a2a;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: .6rem; font-weight: 700; color: #555;
+      flex-shrink: 0; margin-top: 1px;
+    }
+    .step code {
+      font-family: 'SF Mono', monospace;
+      background: #2a2a2a;
+      padding: 0 4px;
+      border-radius: 3px;
+      color: #a5f3fc;
+      font-size: .65rem;
+    }
+
+    /* ── Toast ── */
+    #toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      background: #1c1c1e; color: white;
+      font-size: .8rem; padding: 8px 18px; border-radius: 20px;
+      opacity: 0; transition: opacity .25s; pointer-events: none; z-index: 9999;
+    }
+    #toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+
+<div class="topbar">
+  <h1>🛠 LXD Template Editor</h1>
+  <span class="badge">pages.json</span>
+  <span class="spacer"></span>
+  <a href="preview.html" target="_blank">Open Preview →</a>
+</div>
+
+<div class="app">
+
+  <!-- ── Left: form + HTML paste ── -->
+  <div class="left">
+    <div class="form-area">
+      <div class="field">
+        <label>Template name</label>
+        <input type="text" id="tmpl-name" placeholder="e.g. Course Home Page (Series)">
+      </div>
+      <div class="field">
+        <label>Description</label>
+        <input type="text" id="tmpl-desc" placeholder="Brief description of when to use this…">
+      </div>
+      <div class="field color-row">
+        <label>Color</label>
+        <input type="color" id="tmpl-color" value="#00274C">
+        <span class="color-hex" id="color-hex">#00274C</span>
+      </div>
+    </div>
+
+    <div class="html-area">
+      <div class="html-label">Page HTML — paste your full <code style="text-transform:none;font-size:.72rem;background:#f3f2ef;padding:1px 5px;border-radius:4px;color:#555">&lt;div class="new-canvas"&gt;</code> block here</div>
+      <textarea id="html-input" spellcheck="false" placeholder='<div class="new-canvas">
+  <section class="text-block">
+    <h2>Heading</h2>
+    <p>Content goes here.</p>
+  </section>
+</div>'></textarea>
+    </div>
+  </div>
+
+  <!-- ── Right: preview + JSON ── -->
+  <div class="right">
+    <div class="preview-area">
+      <div class="preview-label">Live Preview</div>
+      <iframe id="preview-frame" title="Template preview"></iframe>
+    </div>
+
+    <div class="json-area">
+      <div class="json-head">pages.json — copy this and replace the file in your repo</div>
+      <textarea id="json-out" readonly spellcheck="false">[]</textarea>
+      <div class="json-actions">
+        <button class="btn btn-primary" id="btn-add">＋ Add to JSON</button>
+        <button class="btn btn-secondary" id="btn-copy-json">Copy JSON</button>
+        <button class="btn btn-ghost" id="btn-new">New Template</button>
+        <button class="btn btn-ghost" id="btn-clear">Clear All</button>
+      </div>
+    </div>
+
+    <div class="instructions">
+      <div class="step">
+        <span class="step-num">1</span>
+        <span>Paste HTML → fill in name → click <strong style="color:#FFCB05">＋ Add to JSON</strong>. Repeat for each template.</span>
+      </div>
+      <div class="step">
+        <span class="step-num">2</span>
+        <span>Click <strong style="color:#e5e7eb">Copy JSON</strong>, then open <code>pages.json</code> in your repo and replace the contents.</span>
+      </div>
+      <div class="step">
+        <span class="step-num">3</span>
+        <span>Commit and push — the sidebar fetches it live on every Pages tab open.</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div id="toast"></div>
+
+<script>
+  const CANVAS_CSS = '__ISAACLABS_CSS_URL__';
+
+  let allTemplates = [];
+
+  // ── Toast ──────────────────────────────────────────────────────────────────
+  const toastEl = document.getElementById('toast');
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastEl._t);
+    toastEl._t = setTimeout(() => toastEl.classList.remove('show'), 2400);
+  }
+
+  // ── Live preview ───────────────────────────────────────────────────────────
+  let previewDebounce;
+  function updatePreview() {
+    const html = document.getElementById('html-input').value.trim();
+    const frame = document.getElementById('preview-frame');
+    frame.srcdoc = `<!DOCTYPE html><html><head>
+      <link rel="stylesheet" href="${CANVAS_CSS}">
+      <style>body { margin: 0; padding: 20px; }</style>
+    </head><body>${html || '<p style="color:#ccc;padding:20px;font-family:sans-serif">Paste HTML on the left to see a preview</p>'}</body></html>`;
+  }
+
+  document.getElementById('html-input').addEventListener('input', () => {
+    clearTimeout(previewDebounce);
+    previewDebounce = setTimeout(updatePreview, 400);
+  });
+
+  // ── Color picker ───────────────────────────────────────────────────────────
+  document.getElementById('tmpl-color').addEventListener('input', function () {
+    document.getElementById('color-hex').textContent = this.value;
+  });
+
+  // ── JSON output ────────────────────────────────────────────────────────────
+  function updateJSON() {
+    document.getElementById('json-out').value = JSON.stringify(allTemplates, null, 2);
+  }
+
+  // ── Add template ───────────────────────────────────────────────────────────
+  document.getElementById('btn-add').addEventListener('click', () => {
+    const name  = document.getElementById('tmpl-name').value.trim();
+    const desc  = document.getElementById('tmpl-desc').value.trim();
+    const color = document.getElementById('tmpl-color').value;
+    const html  = document.getElementById('html-input').value.trim();
+
+    if (!name) { showToast('Give the template a name first'); return; }
+    if (!html)  { showToast('Paste some HTML first'); return; }
+    if (!html.includes('new-canvas')) {
+      if (!confirm('The HTML doesn\'t contain a "new-canvas" wrapper — add anyway?')) return;
+    }
+
+    const id = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'template';
+    if (allTemplates.some(item => item.id === id)) { showToast('Use a unique template name'); return; }
+    allTemplates.push({ id, version: 1, name, desc, color, html });
+    updateJSON();
+    showToast(`"${name}" added ✓`);
+    resetForm();
+  });
+
+  // ── New / Reset form ───────────────────────────────────────────────────────
+  function resetForm() {
+    document.getElementById('tmpl-name').value  = '';
+    document.getElementById('tmpl-desc').value  = '';
+    document.getElementById('tmpl-color').value = '#00274C';
+    document.getElementById('color-hex').textContent = '#00274C';
+    document.getElementById('html-input').value = '';
+    updatePreview();
+  }
+
+  document.getElementById('btn-new').addEventListener('click', resetForm);
+
+  // ── Clear all templates ────────────────────────────────────────────────────
+  document.getElementById('btn-clear').addEventListener('click', () => {
+    if (!allTemplates.length || confirm('Clear all templates from the JSON?')) {
+      allTemplates = [];
+      updateJSON();
+      resetForm();
+      showToast('Cleared');
+    }
+  });
+
+  // ── Copy JSON ──────────────────────────────────────────────────────────────
+  document.getElementById('btn-copy-json').addEventListener('click', () => {
+    const json = document.getElementById('json-out').value;
+    navigator.clipboard.writeText(json)
+      .then(() => showToast('JSON copied ✓'))
+      .catch(() => showToast('Copy failed — select the text and copy manually'));
+  });
+
+  // ── Allow direct JSON editing ──────────────────────────────────────────────
+  document.getElementById('json-out').addEventListener('dblclick', function () {
+    this.readOnly = false;
+    this.style.color = '#fde68a';
+    showToast('Editing mode — modify JSON directly');
+  });
+
+  // ── Init ───────────────────────────────────────────────────────────────────
+  updatePreview();
+</script>
+</body>
+</html>

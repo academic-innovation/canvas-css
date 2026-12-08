@@ -56,7 +56,7 @@ Press <kbd>Ctrl</kbd> + <kbd>C</kbd> in the terminal to stop the server when you
 
 ### Editing styles
 
-All styles live in `src/less/canvas-style.less`. This is a [LESS](https://lesscss.org/) file — a superset of CSS that adds variables, nesting, and mixins. If you know CSS, the syntax will feel familiar.
+Canvas styles live in `src/less/canvas-style.less`. This is a [LESS](https://lesscss.org/) file — a superset of CSS that adds variables, nesting, and mixins. If you know CSS, the syntax will feel familiar.
 
 Images and other assets referenced by the stylesheet should be placed in `src/assets/` and referenced with a path relative to the LESS file, for example:
 
@@ -68,7 +68,7 @@ Images and other assets referenced by the stylesheet should be placed in `src/as
 
 ### Updating the cookbook
 
-When you change a component's styles, update the corresponding cookbook page in the same pull request. Reviewers check both together.
+Component definitions, authoring defaults, examples, and sidebar settings live in `shared/registry/components.json`. Configurable renderers live in `shared/renderers/index.mjs`. Both Cookbook catalogs and IsaacLabs consume this registry. When you change a component's styles, update its shared definition in the same pull request. Reviewers check both together.
 
 Each cookbook page is a plain HTML file in `cookbook/`. Adding a new file there makes it automatically available in the dev server and in the build — no configuration needed.
 
@@ -107,3 +107,13 @@ Once merged, changes deploy automatically to **production**:
 All Canvas courses importing the stylesheet pick up the change immediately — no action needed on individual courses.
 
 > **Note:** Never push directly to `develop` or `main`. All changes go through pull requests.
+
+---
+
+## IsaacLabs and the shared registry
+
+This repository now builds the Canvas-aware IsaacLabs sidebar alongside the Cookbook. Existing bookmarklet URLs are retained through generated compatibility releases in `LXD-toolbox`.
+
+Run `npm test` for registry and Canvas-adapter checks. For a combined local preview, run `npm run build:local`, then `npm run preview`; open `http://127.0.0.1:4173/isaaclabs/preview.html`. The ordinary `npm run dev` command continues to serve the Cookbook with live reload.
+
+See [the integration guide](docs/isaaclabs-integration.md) for component migration, context preservation, production/staging builds, compatibility distribution, rollback, and the required real-Canvas acceptance checks. Publishing the compatibility bundle is a separate reviewed step after the matching shared resources are deployed.
