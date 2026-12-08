@@ -70,6 +70,8 @@ Images and other assets referenced by the stylesheet should be placed in `src/as
 
 Component definitions, authoring defaults, examples, and sidebar settings live in `shared/registry/components.json`. Configurable renderers live in `shared/renderers/index.mjs`. Both Cookbook catalogs and IsaacLabs consume this registry. When you change a component's styles, update its shared definition in the same pull request. Reviewers check both together.
 
+For step-by-step instructions on adding components and releasing changes to both the Cookbook and the IsaacLabs sidebar, see [MAINTAINING.md](MAINTAINING.md).
+
 Each cookbook page is a plain HTML file in `cookbook/`. Adding a new file there makes it automatically available in the dev server and in the build — no configuration needed.
 
 ---
