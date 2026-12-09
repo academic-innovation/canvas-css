@@ -459,7 +459,34 @@ a.external:active span {
                 }
             }
 
-            .two-col, 
+            .two-col {
+                h3 {
+                    margin-top: 1.5rem;
+                }
+
+                h4 {
+                    margin-top: 1rem;
+                }
+            }
+
+            .text-container {
+                h3 {
+                    margin-top: 1rem;
+
+                    &:after {display: none;}
+                }
+
+                h4 {
+                    margin-top: 1rem;
+                }
+
+                &.one-col {
+                    h3 {
+                        &:after {display: block;}
+                    }
+                }
+            }
+
             .unset-img-width {                
                 h3 {
                     margin-top: 0;
@@ -1310,6 +1337,85 @@ a.external:active span {
                 img {
                     width: unset;
                     min-width: 200px;
+                }
+            }
+        }
+    }
+
+    .text-container {
+        margin: 2rem auto;
+        .rounded-medium;
+        background-color: @blue-warm-extra-light;
+
+        @media @tablet {
+            display: flex;
+        }
+
+        & > div {
+            padding: 2rem;
+
+            &:first-of-type {
+                padding-bottom: 0;
+
+                @media @tablet {
+                    width: 250px;
+                    padding-right: 0;
+                    text-align: right;
+                }
+
+                h3, h4 {
+                    span {
+                        &:after {
+                            content: '';
+                            display: block;
+                            width: 1.5rem;
+                            height: @line-thick;
+                            margin: 1rem 0;
+                            background-color: @blue-cool;
+
+                            @media @tablet {
+                                margin-left: auto;
+                            }
+                        }
+                    }
+                }
+            }
+
+            &:last-of-type {
+                padding-top: 1rem;
+                flex: 1;
+
+                @media @tablet {
+                    padding-top: 2rem;
+                }
+            }
+        }
+
+        &.one-col {
+            padding: 2rem;
+
+            @media @tablet {
+                display: block;
+            }
+        }
+
+        &.short-left {
+            & > div {
+                &:first-of-type {
+                    color: @blue-cool;
+
+                    p {
+                        .type-display-sans;
+                        font-size: 4rem;
+                        font-weight: 900;
+                        line-height: 1;
+                        margin: 0;
+                    }
+
+                    @media @tablet {
+                        text-align: right;
+                        width: 150px;
+                    }
                 }
             }
         }
