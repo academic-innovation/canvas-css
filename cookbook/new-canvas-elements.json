@@ -171,6 +171,15 @@
     "category": "Callout Boxes"
   },
   {
+    "id": "new-canvas-instructor-quote",
+    "title": "Instructor Quote",
+    "description": "A highlighted blue callout box for an instructor's commentary or anecdote, with a circular instructor photo overlapping the left edge on wider screens.",
+    "previewHtml": "<div class=\"instructor-quote\">\n  <p>\n    <strong>Here’s the topic sentence.</strong>\n  </p>\n  <p>Imagine that you recommend placing the AI team within PharmaCo’s Technology function.\n    <em>You and the team would be reporting to the CIO.</em>\n  </p>\n  <p>There are reasons this arrangement could make sense. The team would work alongside colleagues responsible for the infrastructure, systems, and technical support needed to deploy AI applications.\n    <a href=\"#\">Learn more</a>\n  </p>\n  <p>\n    However, the function’s established approach to delivering technology projects could create tension with the exploratory nature of AI development.\n  </p>\n  <img src=\"https://images.unsplash.com/photo-1616017640739-44ce2bfd9b4e?q=80&w=387&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D\" width=\"1024\" height=\"1127\" alt=\"put alternative text here\" />\n</div>",
+    "snippetHtml": "<div class=\"instructor-quote\">\n  <p>\n    <strong>Put topic sentence here</strong>\n  </p>\n  <p>Paragraph text</p>\n  <p>Paragraph text</p>\n  <img src=\"https://courses.online.umich.edu/courses/284/files/9371/preview\" width=\"1024\" height=\"1127\" alt=\"Headshot of instructor\" />\n</div>",
+    "keywords": "new canvas instructor quote callout blue circle photo",
+    "category": "Callout Boxes"
+  },
+  {
     "id": "new-canvas-video-block",
     "title": "Lecture Video Block",
     "description": "Standard lecture block using the New Canvas video block treatment.",
