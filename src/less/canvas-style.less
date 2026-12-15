@@ -1072,6 +1072,69 @@ a.external:active span {
             }
         }
     }
+
+    .instructor-quote {
+        background-color: @um-blue;
+        .rounded-medium;
+        color: white;
+        padding: 2rem;
+        margin: 4rem 0;
+        position: relative;
+
+        @media @tablet {
+            margin-left: 3rem;
+            padding-left: 4rem;
+        }
+
+        &:after {
+            content: '';
+            display: block;
+            border: @line-thin solid @blue-cool;
+            .rounded-medium;
+            transform: skewY(-5deg);
+            width: calc(100% - 4rem);
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 2rem;
+            z-index: -1;
+        }
+
+        img {
+            display: none;
+            
+            @media @tablet {
+                display: block;
+                position: absolute;
+                top: 3rem;
+                left: -3rem;
+                width: 6rem;
+                height: 6rem;
+                aspect-ratio: 1 / 1;
+                object-fit: cover;
+                border-radius: 50%;
+                border: @line-thick solid @um-maize;
+            }
+        }
+
+        li::marker {
+            color: @blue-warm-light;
+        }
+
+        li li::marker {
+            color: @white;
+        }
+
+        a {
+            color: @white;
+
+            &:hover {
+                text-decoration-color: @um-maize !important;
+            }
+        }
+
+
+    }
     
     .callout-box {
         background-color: @purple-light;
